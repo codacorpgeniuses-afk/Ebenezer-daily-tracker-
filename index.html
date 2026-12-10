@@ -539,10 +539,12 @@
 
     } catch (error) {
 
-      $("studentMsg").textContent =
-        "Submission failed. Please check your connection and try again.";
+  $("studentMsg").textContent =
+    "Submission error: " + (error.message || JSON.stringify(error));
 
-      console.error(error);
+  console.error("FULL SUPABASE ERROR:", error);
+
+}
 
     } finally {
 
