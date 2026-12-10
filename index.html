@@ -32,7 +32,21 @@
       <label for="topicTwo">Second topic studied</label>  
       <input id="topicTwo" maxlength="160" required placeholder="Enter the second topic">  
       <label for="score">TYS score</label>  
-      <input id="score" maxlength="30" required placeholder="Example: 200/400">  
+      <input id="score" maxlength="30" required placeholder="Example: 200/400">
+      <label for="physicsScore">Physics score</label>
+<input id="physicsScore" maxlength="30" required placeholder="Enter Physics score e.g 34/40">
+
+<label for="mathematicsScore">Mathematics score</label>
+<input id="mathematicsScore" maxlength="30" required placeholder="Enter Mathematics score e.g 23/40">
+
+<label for="biologyScore">Biology score</label>
+<input id="biologyScore" maxlength="30" required placeholder="Enter Biology score e.g 37/40">
+
+<label for="englishScore">English score</label>
+<input id="englishScore" maxlength="30" required placeholder="Enter English score e.g 40/60">
+
+<label for="chemistryScore">Chemistry score</label>
+<input id="chemistryScore" maxlength="30" required placeholder="Enter Chemistry score e.g 38/40">
       <button class="submit" id="submitBtn" type="submit">SUBMIT DAILY REPORT</button>  
       <div class="msg" id="studentMsg" role="status"></div>  
     </form>  
@@ -88,12 +102,17 @@
     e.preventDefault();  
     if (!db) { $("studentMsg").textContent = "The website administrator has not finished connecting the database."; return; }  
     const btn = $("submitBtn"); btn.disabled = true; $("studentMsg").textContent = "Submitting…";  
-    const record = {  
-      student_name: $("studentName").value.trim(),  
-      topic_one: $("topicOne").value.trim(),  
-      topic_two: $("topicTwo").value.trim(),  
-      tys_score: $("score").value.trim()  
-    };  
+    const record = {
+  student_name: $("studentName").value.trim(),
+  topic_one: $("topicOne").value.trim(),
+  topic_two: $("topicTwo").value.trim(),
+  tys_score: $("score").value.trim(),
+  physics_score: $("physicsScore").value.trim(),
+  mathematics_score: $("mathematicsScore").value.trim(),
+  biology_score: $("biologyScore").value.trim(),
+  english_score: $("englishScore").value.trim(),
+  chemistry_score: $("chemistryScore").value.trim()
+};
     const {error} = await db.from("daily_reports").insert(record);  
     btn.disabled = false;  
     if (error) {  
