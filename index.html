@@ -87,7 +87,17 @@
                      SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("PASTE_");  
   const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;  
   
-  const $ = id => document.getElementById(id);  
+  const $ = id => document.getElementById(id);
+  db.from("daily_reports")
+  .select("id")
+  .limit(1)
+  .then(({ data, error }) => {
+    console.log("SUPABASE CONNECTION TEST:", {
+      connected: !error,
+      data,
+      error
+    });
+  });
   const formatToday = () => new Intl.DateTimeFormat("en-GB", {  
     weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Africa/Lagos"  
   }).format(new Date());  
