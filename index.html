@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,169 +9,808 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-    :root{color-scheme:dark;--bg:#071426;--panel:#0e2038;--line:#203b5c;--text:#f4f8ff;--muted:#a9bad0;--blue:#4cc9f0;--purple:#9275ff}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#12365b 0,transparent 38%),var(--bg);color:var(--text);font-family:"DM Sans",Arial,sans-serif;min-height:100vh}
-    .wrap{width:min(920px,calc(100% - 28px));margin:38px auto}.brand{font-size:clamp(23px,5vw,36px);font-weight:800;letter-spacing:.02em;line-height:1.12}.sub{color:var(--muted);margin:10px 0 24px}.date{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:#cceeff;font-size:13px;margin-bottom:18px}
-    .panel{background:linear-gradient(145deg,rgba(18,42,70,.96),rgba(10,27,48,.97));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 55px #0005}
-    h2{font-size:19px;margin:0 0 18px}label{display:block;font-size:13px;color:#d5e4f5;margin:14px 0 7px}input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid #315174;background:#07182b;color:white;font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4cc9f022}
-    button{border:0;border-radius:10px;padding:13px 17px;font:700 14px inherit;cursor:pointer;background:linear-gradient(90deg,var(--blue),#7b9cff);color:#061426}button:disabled{opacity:.6;cursor:wait}.submit{width:100%;margin-top:20px}.msg{min-height:22px;margin-top:12px;color:#b9e9ff;font-size:14px}.small{color:var(--muted);font-size:12px;line-height:1.6}.adminlink{display:inline-block;margin-top:18px;color:#b9d8ff;font-size:13px;text-decoration:none}.hidden{display:none!important}
-    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input{flex:1;min-width:180px}.toolbar button{white-space:nowrap}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:700px;background:#091a2e}th,td{text-align:left;padding:12px;border-bottom:1px solid #203750;font-size:13px;vertical-align:top}th{color:#b9d8ff;background:#102944}td{color:#eaf3ff}.stats{color:#b8d1e8;font-size:13px;margin:10px 0}
-    @media(max-width:560px){.wrap{margin:22px auto}.panel{padding:17px}.brand{font-size:25px}}
+    :root {
+      color-scheme: dark;
+      --bg: #071426;
+      --panel: #0e2038;
+      --line: #203b5c;
+      --text: #f4f8ff;
+      --muted: #a9bad0;
+      --blue: #4cc9f0;
+      --purple: #9275ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 15% 0%, #12365b 0, transparent 38%), var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: min(920px, calc(100% - 28px));
+      margin: 38px auto;
+    }
+
+    .brand {
+      font-size: clamp(23px, 5vw, 36px);
+      font-weight: 800;
+      letter-spacing: .02em;
+      line-height: 1.12;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 10px 0 24px;
+    }
+
+    .date {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: #cceeff;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      background: linear-gradient(145deg, rgba(18,42,70,.96), rgba(10,27,48,.97));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 55px #0005;
+    }
+
+    h2 {
+      font-size: 19px;
+      margin: 0 0 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #d5e4f5;
+      margin: 14px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1px solid #315174;
+      background: #07182b;
+      color: white;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px #4cc9f022;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 13px 17px;
+      font: 700 14px inherit;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--blue), #7b9cff);
+      color: #061426;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .submit {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .msg {
+      min-height: 22px;
+      margin-top: 12px;
+      color: #b9e9ff;
+      font-size: 14px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .adminlink {
+      display: inline-block;
+      margin-top: 18px;
+      color: #b9d8ff;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .toolbar button {
+      white-space: nowrap;
+    }
+
+    .tablewrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 1100px;
+      background: #091a2e;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #203750;
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    th {
+      color: #b9d8ff;
+      background: #102944;
+    }
+
+    td {
+      color: #eaf3ff;
+    }
+
+    .stats {
+      color: #b8d1e8;
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    .section-heading {
+      margin-top: 25px;
+      margin-bottom: 5px;
+      color: var(--blue);
+      font-size: 15px;
+    }
+
+    @media(max-width:560px) {
+      .wrap {
+        margin: 22px auto;
+      }
+
+      .panel {
+        padding: 17px;
+      }
+
+      .brand {
+        font-size: 25px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
 <main class="wrap">
-  <div class="brand">EBENEZER TYS<br>DAILY TUTORIAL REPORT</div>
-  <p class="sub">Daily reading record and Test Your Strength score submission.</p>
-  <div class="date" id="todayLabel">Loading today's date…</div>
 
+  <div class="brand">
+    EBENEZER TYS<br>
+    DAILY TUTORIAL REPORT
+  </div>
+
+  <p class="sub">
+    Daily reading record and Test Your Strength score submission.
+  </p>
+
+  <div class="date" id="todayLabel">
+    Loading today's date…
+  </div>
+
+  <!-- STUDENT SUBMISSION PANEL -->
   <section class="panel" id="studentPanel">
+
     <h2>Submit your daily report</h2>
+
     <form id="reportForm">
+
       <label for="studentName">Student's full name</label>
-      <input id="studentName" maxlength="100" autocomplete="name" required placeholder="Enter your full name">
+      <input
+        id="studentName"
+        maxlength="100"
+        autocomplete="name"
+        required
+        placeholder="Enter your full name"
+      >
+
       <label for="topicOne">First topic studied</label>
-      <input id="topicOne" maxlength="160" required placeholder="Enter the first topic">
+      <input
+        id="topicOne"
+        maxlength="160"
+        required
+        placeholder="Enter the first topic"
+      >
+
       <label for="topicTwo">Second topic studied</label>
-      <input id="topicTwo" maxlength="160" required placeholder="Enter the second topic">
-      <label for="score">TYS score</label>
-      <input id="score" maxlength="30" required placeholder="Example: 200/400">
-      <button class="submit" id="submitBtn" type="submit">SUBMIT DAILY REPORT</button>
+      <input
+        id="topicTwo"
+        maxlength="160"
+        required
+        placeholder="Enter the second topic"
+      >
+
+      <label for="score">Overall TYS score</label>
+      <input
+        id="score"
+        maxlength="30"
+        required
+        placeholder="Example: 200/400"
+      >
+
+      <h2 class="section-heading">
+        SUBJECT-BY-SUBJECT TYS SCORES
+      </h2>
+
+      <p class="small">
+        Enter your individual score in each subject.
+      </p>
+
+      <label for="physicsScore">Physics score</label>
+      <input
+        id="physicsScore"
+        maxlength="30"
+        required
+        placeholder="Example: 15/20"
+      >
+
+      <label for="mathematicsScore">Mathematics score</label>
+      <input
+        id="mathematicsScore"
+        maxlength="30"
+        required
+        placeholder="Example: 18/20"
+      >
+
+      <label for="biologyScore">Biology score</label>
+      <input
+        id="biologyScore"
+        maxlength="30"
+        required
+        placeholder="Example: 16/20"
+      >
+
+      <label for="englishScore">English score</label>
+      <input
+        id="englishScore"
+        maxlength="30"
+        required
+        placeholder="Example: 14/20"
+      >
+
+      <label for="chemistryScore">Chemistry score</label>
+      <input
+        id="chemistryScore"
+        maxlength="30"
+        required
+        placeholder="Example: 17/20"
+      >
+
+      <button class="submit" id="submitBtn" type="submit">
+        SUBMIT DAILY REPORT
+      </button>
+
       <div class="msg" id="studentMsg" role="status"></div>
+
     </form>
-    <p class="small">Your report is private. Students cannot view other students' submissions.</p>
-    <a class="adminlink" href="#admin" id="adminLink">Admin login</a>
+
+    <p class="small">
+      Your report is private. Students cannot view other students' submissions.
+    </p>
+
+    <a class="adminlink" href="#admin" id="adminLink">
+      Admin login
+    </a>
+
   </section>
 
+  <!-- ADMIN PANEL -->
   <section class="panel hidden" id="adminPanel">
+
     <h2>Administrator dashboard</h2>
+
     <div id="loginBox">
+
       <form id="loginForm">
-        <label for="adminEmail">Admin email</label><input id="adminEmail" type="email" required autocomplete="username">
-        <label for="adminPassword">Password</label><input id="adminPassword" type="password" required autocomplete="current-password">
-        <button class="submit" type="submit" id="loginBtn">LOG IN</button>
+
+        <label for="adminEmail">Admin email</label>
+        <input
+          id="adminEmail"
+          type="email"
+          required
+          autocomplete="username"
+        >
+
+        <label for="adminPassword">Password</label>
+        <input
+          id="adminPassword"
+          type="password"
+          required
+          autocomplete="current-password"
+        >
+
+        <button class="submit" type="submit" id="loginBtn">
+          LOG IN
+        </button>
+
         <div class="msg" id="loginMsg" role="status"></div>
+
       </form>
+
     </div>
+
     <div id="dashboard" class="hidden">
+
       <div class="toolbar">
-        <input id="searchBox" placeholder="Search student name…">
-        <input id="dateFilter" type="date" aria-label="Filter by date">
-        <button id="refreshBtn" type="button">Refresh</button>
-        <button id="exportBtn" type="button">Export CSV</button>
-        <button id="logoutBtn" type="button">Log out</button>
+
+        <input
+          id="searchBox"
+          placeholder="Search student name…"
+        >
+
+        <input
+          id="dateFilter"
+          type="date"
+          aria-label="Filter by date"
+        >
+
+        <button id="refreshBtn" type="button">
+          Refresh
+        </button>
+
+        <button id="exportBtn" type="button">
+          Export CSV
+        </button>
+
+        <button id="logoutBtn" type="button">
+          Log out
+        </button>
+
       </div>
+
       <div class="stats" id="stats"></div>
-      <div class="tablewrap"><table>
-        <thead><tr><th>Date (WAT)</th><th>Student</th><th>Topic 1</th><th>Topic 2</th><th>TYS score</th><th>Submitted</th></tr></thead>
-        <tbody id="recordsBody"><tr><td colspan="6">Log in to load records.</td></tr></tbody>
-      </table></div>
+
+      <div class="tablewrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Date (WAT)</th>
+              <th>Student</th>
+              <th>Topic 1</th>
+              <th>Topic 2</th>
+              <th>Overall TYS</th>
+              <th>Physics</th>
+              <th>Mathematics</th>
+              <th>Biology</th>
+              <th>English</th>
+              <th>Chemistry</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+
+          <tbody id="recordsBody">
+            <tr>
+              <td colspan="11">Log in to load records.</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
       <div class="msg" id="adminMsg" role="status"></div>
+
     </div>
+
   </section>
-  <p class="small">EBENEZER TYS DAILY TUTORIAL REPORT</p>
+
+  <p class="small">
+    EBENEZER TYS DAILY TUTORIAL REPORT
+  </p>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-  // Replace these two placeholders with your Supabase project details.
+
+  // SUPABASE CONNECTION
   const SUPABASE_URL = "https://wdipyfxsobeqtrnqpzzu.supabase.co";
+
   const SUPABASE_ANON_KEY = "sb_publishable_GX53TvGJN0spq6o4InDGsQ_YYqwdpYl";
-  const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") &&
-                     SUPABASE_ANON_KEY.length > 30 && !SUPABASE_ANON_KEY.includes("PASTE_");
-  const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+  const configured =
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("PASTE_") &&
+    SUPABASE_ANON_KEY.length > 30 &&
+    !SUPABASE_ANON_KEY.includes("PASTE_");
+
+  const db = configured
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
 
   const $ = id => document.getElementById(id);
+
+  // DISPLAY TODAY'S DATE IN NIGERIAN TIME
   const formatToday = () => new Intl.DateTimeFormat("en-GB", {
-    weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"Africa/Lagos"
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Africa/Lagos"
   }).format(new Date());
+
   $("todayLabel").textContent = formatToday();
 
+  // OPEN ADMIN LOGIN
   $("adminLink").addEventListener("click", () => {
     $("adminPanel").classList.remove("hidden");
-    $("adminPanel").scrollIntoView({behavior:"smooth"});
+    $("adminPanel").scrollIntoView({ behavior: "smooth" });
   });
 
+  // STUDENT REPORT SUBMISSION
   $("reportForm").addEventListener("submit", async e => {
+
     e.preventDefault();
-    if (!db) { $("studentMsg").textContent = "The website administrator has not finished connecting the database."; return; }
-    const btn = $("submitBtn"); btn.disabled = true; $("studentMsg").textContent = "Submitting…";
+
+    if (!db) {
+      $("studentMsg").textContent =
+        "The website administrator has not finished connecting the database.";
+      return;
+    }
+
+    const btn = $("submitBtn");
+
+    btn.disabled = true;
+    $("studentMsg").textContent = "Submitting…";
+
     const record = {
+
       student_name: $("studentName").value.trim(),
+
       topic_one: $("topicOne").value.trim(),
+
       topic_two: $("topicTwo").value.trim(),
-      tys_score: $("score").value.trim()
+
+      tys_score: $("score").value.trim(),
+
+      physics_score: $("physicsScore").value.trim(),
+
+      mathematics_score: $("mathematicsScore").value.trim(),
+
+      biology_score: $("biologyScore").value.trim(),
+
+      english_score: $("englishScore").value.trim(),
+
+      chemistry_score: $("chemistryScore").value.trim()
+
     };
-    const {error} = await db.from("daily_reports").insert(record);
-    btn.disabled = false;
-    if (error) {
-      $("studentMsg").textContent = "Submission failed. Please check your connection and try again.";
-      console.error(error);
-    } else {
-      $("studentMsg").textContent = "Your daily report has been submitted successfully.";
+
+    try {
+
+      const { error } = await db
+        .from("daily_reports")
+        .insert(record);
+
+      if (error) throw error;
+
+      $("studentMsg").textContent =
+        "Your daily report has been submitted successfully.";
+
       $("reportForm").reset();
+
+    } catch (error) {
+
+      $("studentMsg").textContent =
+        "Submission failed. Please check your connection and try again.";
+
+      console.error(error);
+
+    } finally {
+
+      btn.disabled = false;
+
     }
+
   });
 
+  // ADMIN LOGIN
   $("loginForm").addEventListener("submit", async e => {
+
     e.preventDefault();
-    if (!db) { $("loginMsg").textContent = "Database configuration is incomplete."; return; }
-    $("loginBtn").disabled = true; $("loginMsg").textContent = "Signing in…";
-    const {error} = await db.auth.signInWithPassword({
-      email:$("adminEmail").value.trim(), password:$("adminPassword").value
+
+    if (!db) {
+      $("loginMsg").textContent =
+        "Database configuration is incomplete.";
+      return;
+    }
+
+    $("loginBtn").disabled = true;
+    $("loginMsg").textContent = "Signing in…";
+
+    const { error } = await db.auth.signInWithPassword({
+
+      email: $("adminEmail").value.trim(),
+
+      password: $("adminPassword").value
+
     });
+
     $("loginBtn").disabled = false;
-    if (error) { $("loginMsg").textContent = "Login failed. Check your email and password."; return; }
+
+    if (error) {
+
+      $("loginMsg").textContent =
+        "Login failed. Check your email and password.";
+
+      return;
+
+    }
+
     $("loginMsg").textContent = "";
-    $("loginBox").classList.add("hidden"); $("dashboard").classList.remove("hidden");
+
+    $("loginBox").classList.add("hidden");
+
+    $("dashboard").classList.remove("hidden");
+
     await loadRecords();
+
   });
 
+  // LOAD ADMIN RECORDS
   let allRecords = [];
+
   async function loadRecords() {
+
     $("adminMsg").textContent = "Loading records…";
-    const {data,error} = await db.from("daily_reports").select("*").order("created_at",{ascending:false}).limit(5000);
+
+    const { data, error } = await db
+      .from("daily_reports")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(5000);
+
     if (error) {
-      $("adminMsg").textContent = "Could not load records. Confirm that your admin user ID was added to the admin allowlist.";
-      console.error(error); return;
+
+      $("adminMsg").textContent =
+        "Could not load records. Confirm that your admin user ID was added to the admin allowlist.";
+
+      console.error(error);
+
+      return;
+
     }
-    allRecords = data || []; renderRecords();
+
+    allRecords = data || [];
+
+    renderRecords();
+
     $("adminMsg").textContent = "";
+
   }
+
+  // DISPLAY RECORDS IN ADMIN TABLE
   function renderRecords() {
+
     const query = $("searchBox").value.trim().toLowerCase();
+
     const date = $("dateFilter").value;
+
     const rows = allRecords.filter(r =>
-      (!query || r.student_name.toLowerCase().includes(query)) &&
+
+      (!query || (r.student_name || "").toLowerCase().includes(query)) &&
+
       (!date || r.report_date === date)
+
     );
-    $("stats").textContent = `${rows.length} record(s) shown • ${allRecords.length} total record(s) loaded`;
-    $("recordsBody").innerHTML = rows.length ? rows.map(r => `<tr>
-      <td>${escapeHtml(r.report_date)}</td><td>${escapeHtml(r.student_name)}</td>
-      <td>${escapeHtml(r.topic_one)}</td><td>${escapeHtml(r.topic_two)}</td>
-      <td>${escapeHtml(r.tys_score)}</td><td>${escapeHtml(new Date(r.created_at).toLocaleString("en-GB",{timeZone:"Africa/Lagos"}))}</td>
-    </tr>`).join("") : '<tr><td colspan="6">No matching submissions.</td></tr>';
+
+    $("stats").textContent =
+      `${rows.length} record(s) shown • ${allRecords.length} total record(s) loaded`;
+
+    $("recordsBody").innerHTML = rows.length
+
+      ? rows.map(r => `
+
+        <tr>
+
+          <td>${escapeHtml(r.report_date)}</td>
+
+          <td>${escapeHtml(r.student_name)}</td>
+
+          <td>${escapeHtml(r.topic_one)}</td>
+
+          <td>${escapeHtml(r.topic_two)}</td>
+
+          <td>${escapeHtml(r.tys_score)}</td>
+
+          <td>${escapeHtml(r.physics_score)}</td>
+
+          <td>${escapeHtml(r.mathematics_score)}</td>
+
+          <td>${escapeHtml(r.biology_score)}</td>
+
+          <td>${escapeHtml(r.english_score)}</td>
+
+          <td>${escapeHtml(r.chemistry_score)}</td>
+
+          <td>${escapeHtml(
+            new Date(r.created_at).toLocaleString("en-GB", {
+              timeZone: "Africa/Lagos"
+            })
+          )}</td>
+
+        </tr>
+
+      `).join("")
+
+      : '<tr><td colspan="11">No matching submissions.</td></tr>';
+
   }
+
+  // PROTECT DISPLAYED TEXT
   function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+
+    }[c]));
+
   }
-  $("searchBox").addEventListener("input",renderRecords);
-  $("dateFilter").addEventListener("change",renderRecords);
-  $("refreshBtn").addEventListener("click",loadRecords);
-  $("exportBtn").addEventListener("click",() => {
-    const rows = allRecords.filter(r => (! $("searchBox").value.trim() || r.student_name.toLowerCase().includes($("searchBox").value.trim().toLowerCase())) && (!$("dateFilter").value || r.report_date === $("dateFilter").value));
-    const fields = ["report_date","student_name","topic_one","topic_two","tys_score","created_at"];
-    const csv = [fields.join(","),...rows.map(r => fields.map(f => `"${String(r[f] ?? "").replace(/"/g,'""')}"`).join(","))].join("\r\n");
-    const blob = new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"});
-    const url = URL.createObjectURL(blob); const a = document.createElement("a");
-    a.href=url; a.download="ebenezer-tys-daily-reports.csv"; a.click(); URL.revokeObjectURL(url);
+
+  // SEARCH AND DATE FILTER
+  $("searchBox").addEventListener("input", renderRecords);
+
+  $("dateFilter").addEventListener("change", renderRecords);
+
+  // REFRESH RECORDS
+  $("refreshBtn").addEventListener("click", loadRecords);
+
+  // EXPORT RECORDS TO CSV / EXCEL
+  $("exportBtn").addEventListener("click", () => {
+
+    const query = $("searchBox").value.trim().toLowerCase();
+
+    const date = $("dateFilter").value;
+
+    const rows = allRecords.filter(r =>
+
+      (!query || (r.student_name || "").toLowerCase().includes(query)) &&
+
+      (!date || r.report_date === date)
+
+    );
+
+    const fields = [
+
+      "report_date",
+
+      "student_name",
+
+      "topic_one",
+
+      "topic_two",
+
+      "tys_score",
+
+      "physics_score",
+
+      "mathematics_score",
+
+      "biology_score",
+
+      "english_score",
+
+      "chemistry_score",
+
+      "created_at"
+
+    ];
+
+    const csv = [
+
+      fields.join(","),
+
+      ...rows.map(r =>
+
+        fields.map(f =>
+
+          `"${String(r[f] ?? "").replace(/"/g, '""')}"`
+
+        ).join(",")
+
+      )
+
+    ].join("\r\n");
+
+    const blob = new Blob(
+
+      ["\ufeff" + csv],
+
+      { type: "text/csv;charset=utf-8" }
+
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+
+    a.download = "ebenezer-tys-daily-reports.csv";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
   });
-  $("logoutBtn").addEventListener("click",async () => {
-    await db.auth.signOut(); $("dashboard").classList.add("hidden"); $("loginBox").classList.remove("hidden");
-    $("loginForm").reset(); $("loginMsg").textContent = "You have logged out.";
+
+  // ADMIN LOGOUT
+  $("logoutBtn").addEventListener("click", async () => {
+
+    await db.auth.signOut();
+
+    $("dashboard").classList.add("hidden");
+
+    $("loginBox").classList.remove("hidden");
+
+    $("loginForm").reset();
+
+    $("loginMsg").textContent = "You have logged out.";
+
   });
-  if (!configured) $("studentMsg").textContent = "Database setup is required before submissions can be saved.";
+
+  // DATABASE CONFIGURATION MESSAGE
+  if (!configured) {
+
+    $("studentMsg").textContent =
+      "Database setup is required before submissions can be saved.";
+
+  }
+
 </script>
+
 </body>
 </html>
