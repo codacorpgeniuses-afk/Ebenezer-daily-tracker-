@@ -123,15 +123,17 @@
   english_score: $("englishScore").value.trim(),
   chemistry_score: $("chemistryScore").value.trim()
 };
-    const {error} = await db.from("daily_reports").insert(record);  
-    btn.disabled = false;  
-    if (error) {  
-      $("studentMsg").textContent = "Submission failed. Please check your connection and try again.";  
-      console.error(error);  
-    } else {  
-      $("studentMsg").textContent = "Your daily report has been submitted successfully.";  
-      $("reportForm").reset();  
-    }  
+    } catch (error) {
+
+  console.error("SUBMISSION ERROR:", error);
+
+  $("studentMsg").textContent =
+    "ERROR: " +
+    (error.message || "Unknown error") +
+    " | CODE: " +
+    (error.code || "No code");
+
+}  
   });  
   
   $("loginForm").addEventListener("submit", async e => {  
